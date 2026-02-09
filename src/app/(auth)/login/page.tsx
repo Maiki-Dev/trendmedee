@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, User } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { toast } from "sonner";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -25,9 +26,10 @@ export default function LoginPage() {
         throw error;
       }
 
+      toast.success("Амжилттай нэвтэрлээ");
       router.push("/admin");
     } catch (error) {
-      alert("Нэвтрэхэд алдаа гарлаа: " + (error as Error).message);
+      toast.error("Нэвтрэхэд алдаа гарлаа: " + (error as Error).message);
     } finally {
       setLoading(false);
     }

@@ -7,7 +7,12 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 
-export function AdminSidebar() {
+interface AdminSidebarProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+}
+
+export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<{ email?: string; user_metadata?: { full_name?: string; avatar_url?: string } } | null>(null);
@@ -33,23 +38,44 @@ export function AdminSidebar() {
   const isActive = (path: string) => pathname === path;
 
   return (
-    <aside className="w-[280px] bg-white border-r border-gray-200 h-screen fixed left-0 top-0 flex flex-col z-50">
-      {/* Brand Header */}
-      <div className="h-20 flex items-center px-8 border-b border-gray-100">
-        <Link href="/admin" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200 transition-transform group-hover:scale-105 duration-200">
-            <Newspaper className="text-white w-6 h-6" />
-          </div>
-          <div className="flex flex-col">
-            <h2 className="text-xl font-bold tracking-tight text-gray-900 leading-none">
-              Trend<span className="text-indigo-600">Medee</span>
-            </h2>
-            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest mt-1">
-              Admin Panel
-            </span>
-          </div>
-        </Link>
-      </div>
+    <>
+      {/* Mobile Overlay */}
+      <div 
+        className={`fixed inset-0 bg-black/50 z-40 lg:hidden transition-opacity duration-300 ${
+          isOpen ? "opacity-100 visible" : "opacity-0 invisible"
+        }`}
+        onClick={onClose}
+      />
+
+      {/* Sidebar */}
+      <aside 
+        className={`w-[280px] bg-white border-r border-gray-200 h-screen fixed left-0 top-0 flex flex-col z-50 transition-transform duration-300 lg:translate-x-0 ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Brand Header */}
+        <div className="h-20 flex items-center justify-between px-6 border-b border-gray-100">
+          <Link href="/admin" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200 transition-transform group-hover:scale-105 duration-200">
+              <Newspaper className="text-white w-6 h-6" />
+            </div>
+            <div className="flex flex-col">
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 leading-none">
+                Trend<span className="text-indigo-600">Medee</span>
+              </h2>
+              <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest mt-1">
+                Admin Panel
+              </span>
+            </div>
+          </Link>
+          {/* Close button for mobile */}
+          <button 
+            onClick={onClose}
+            className="lg:hidden p-2 text-gray-500 hover:bg-gray-100 rounded-lg"
+          >
+            <ChevronRight className="w-5 h-5 rotate-180" />
+          </button>
+        </div>
       
       {/* Navigation */}
       <nav className="flex-1 px-4 py-6 space-y-8 overflow-y-auto">
@@ -61,6 +87,7 @@ export function AdminSidebar() {
           <div className="space-y-1">
             <Link 
               href="/admin" 
+              onClick={onClose}
               className={`flex items-center px-4 py-3 rounded-xl transition-all duration-200 font-medium group ${
                 isActive('/admin') 
                   ? 'bg-indigo-50 text-indigo-700 shadow-sm' 
@@ -73,6 +100,7 @@ export function AdminSidebar() {
             
             <Link 
               href="/admin/articles" 
+              onClick={onClose}
               className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 font-medium group ${
                 isActive('/admin/articles') 
                   ? 'bg-indigo-50 text-indigo-700 shadow-sm' 
@@ -88,6 +116,7 @@ export function AdminSidebar() {
 
             <Link 
               href="/admin/articles/new" 
+              onClick={onClose}
               className={`flex items-center px-4 py-3 rounded-xl transition-all duration-200 font-medium group ${
                 isActive('/admin/articles/new') 
                   ? 'bg-indigo-50 text-indigo-700 shadow-sm' 
@@ -108,6 +137,7 @@ export function AdminSidebar() {
           <div className="space-y-1">
             <Link 
               href="/admin/settings" 
+              onClick={onClose}
               className={`flex items-center px-4 py-3 rounded-xl transition-all duration-200 font-medium group ${
                 isActive('/admin/settings') 
                   ? 'bg-indigo-50 text-indigo-700 shadow-sm' 
@@ -165,5 +195,6 @@ export function AdminSidebar() {
         </div>
       </div>
     </aside>
+    </>
   );
 }

@@ -40,7 +40,7 @@ export default function EditArticlePage({ params }: { params: { id: string } }) 
         .single();
 
       if (error || !data) {
-        alert("Мэдээ олдсонгүй!");
+        toast.error("Мэдээ олдсонгүй!");
         router.push("/admin");
         return;
       }

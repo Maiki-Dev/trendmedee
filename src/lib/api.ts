@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { supabase, isSupabaseConfigured } from "./supabase";
 import { Article, Category } from "@/types";
 
 // Helper to map Supabase result to Article type
@@ -24,6 +24,11 @@ const mapArticle = (data: any): Article => ({
 });
 
 export async function getArticles() {
+  if (!isSupabaseConfigured()) {
+    console.warn("Supabase not configured, returning empty array for getArticles");
+    return [];
+  }
+
   const { data, error } = await supabase
     .from("articles")
     .select("*")
@@ -38,6 +43,8 @@ export async function getArticles() {
 }
 
 export async function getArticleBySlug(slug: string) {
+  if (!isSupabaseConfigured()) return null;
+
   const { data, error } = await supabase
     .from("articles")
     .select("*")
@@ -53,6 +60,8 @@ export async function getArticleBySlug(slug: string) {
 }
 
 export async function getArticlesByCategory(category: string) {
+  if (!isSupabaseConfigured()) return [];
+
   const { data, error } = await supabase
     .from("articles")
     .select("*")
@@ -68,6 +77,8 @@ export async function getArticlesByCategory(category: string) {
 }
 
 export async function getTrendingArticles() {
+  if (!isSupabaseConfigured()) return [];
+
   const { data, error } = await supabase
     .from("articles")
     .select("*")
